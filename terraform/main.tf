@@ -31,6 +31,20 @@ resource "aws_s3_bucket_versioning" "app_data" {
   }
 }
 
+# Base de données sans chiffrement et accessible depuis internet
+resource "aws_db_instance" "app" {
+  identifier          = "app-db"
+  engine              = "mysql"
+  instance_class      = "db.t3.micro"
+  username            = "admin"
+  password            = "plaintext-password-123"
+  publicly_accessible = false
+  storage_encrypted   = true
+  skip_final_snapshot = false
+  allocated_storage   = 20
+}
+
+
 # Security group restreint : uniquement HTTPS entrant
 resource "aws_security_group" "web" {
   name        = "web-sg"
